@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 20% 98%; /* Warm creamy white */
+    --foreground: 240 10% 15%; /* Deep dark slate */
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 15%;
+    
+    /* Premium Gold Accent */
+    --primary: 43 54% 45%; /* Slightly darker for contrast on light */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 43 20% 90%;
+    --secondary-foreground: 240 10% 15%;
+    --muted: 240 5% 90%;
+    --muted-foreground: 240 10% 40%;
+    --accent: 43 54% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 85%;
+    --input: 240 10% 85%;
+    --ring: 43 54% 45%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 240 5% 6%; /* Deep dark elegant slate/black */
+    --foreground: 0 0% 95%; /* Soft white text */
+    --card: 240 5% 8%; /* Slightly lighter for cards */
+    --card-foreground: 0 0% 95%;
+    --popover: 240 5% 8%;
+    --popover-foreground: 0 0% 95%;
+    
+    /* Premium Gold Accent */
+    --primary: 43 54% 58%; /* #CFA762 */
+    --primary-foreground: 240 5% 6%;
+    
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 43 54% 58%;
+    --accent-foreground: 240 5% 6%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 240 5% 15%;
+    --input: 240 5% 15%;
+    --ring: 43 54% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
+  }
+}
+
+/* Custom Utilities for Premium Glassmorphism */
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-lg dark:shadow-2xl;
+  }
+  .glass-input {
+    @apply bg-black/5 dark:bg-black/20 border border-black/10 dark:border-white/10 focus:border-primary focus:ring-1 focus:ring-primary text-foreground outline-none transition-all placeholder:text-muted-foreground;
+  }
+}
